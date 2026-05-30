@@ -1,0 +1,88 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; }
+
+/* ── Upload Section ── */
+.upload-section {
+  padding: 4rem 2rem 5rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.upload-section__inner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.upload-section__header {
+  text-align: center;
+}
+
+.upload-section__title {
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.upload-section__sub {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* Upload card */
+.upload-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Submit button */
+.upload-card__submit {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: white;
+  background: var(--ink);
+  border: none;
+  padding: 0.85rem 2rem;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.15s, transform 0.2s var(--ease-back), box-shadow 0.15s, opacity 0.2s;
+  box-shadow: var(--shadow-md);
+}
+
+.upload-card__submit:hover:not(:disabled) {
+  background: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.upload-card__submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .upload-section { padding: 2.5rem 1rem 3.5rem; }
+  .upload-card { padding: 1.25rem; }
+}

@@ -1,0 +1,109 @@
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 2rem;
+  gap: 0.5rem;
+  animation: fadeIn 0.4s var(--ease) both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.loader__spinner {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 0.75rem;
+}
+
+.loader__ring {
+  width: 72px;
+  height: 72px;
+  transform: rotate(-90deg);
+}
+
+.loader__ring-track {
+  stroke: var(--surface-3);
+}
+
+.loader__ring-fill {
+  stroke: var(--gold);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.4s var(--ease);
+}
+
+.loader__icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  animation: iconPulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes iconPulse {
+  from { transform: scale(0.9); opacity: 0.7; }
+  to   { transform: scale(1.1); opacity: 1; }
+}
+
+.loader__label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.loader__progress {
+  font-size: 0.85rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.loader__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  width: 100%;
+  max-width: 260px;
+}
+
+.loader__step {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  transition: color 0.3s;
+}
+
+.loader__step--done {
+  color: var(--sage);
+}
+
+.loader__step--active {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.loader__step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  flex-shrink: 0;
+  transition: background 0.3s, transform 0.3s var(--ease-back);
+}
+
+.loader__step--done .loader__step-dot {
+  background: var(--sage);
+}
+
+.loader__step--active .loader__step-dot {
+  background: var(--gold);
+  transform: scale(1.4);
+  box-shadow: 0 0 0 3px var(--gold-faint);
+}

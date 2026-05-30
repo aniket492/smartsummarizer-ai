@@ -1,0 +1,48 @@
+.error-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  background: var(--rust-faint);
+  border: 1px solid rgba(184, 92, 60, 0.25);
+  border-radius: var(--r-md);
+  padding: 0.85rem 1rem;
+  animation: shake 0.4s var(--ease) both;
+}
+
+@keyframes shake {
+  0%   { transform: translateX(0); }
+  20%  { transform: translateX(-6px); }
+  40%  { transform: translateX(6px); }
+  60%  { transform: translateX(-4px); }
+  80%  { transform: translateX(4px); }
+  100% { transform: translateX(0); }
+}
+
+.error-msg__icon {
+  font-size: 1rem;
+  color: var(--rust);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.error-msg__text {
+  flex: 1;
+  font-size: 0.88rem;
+  color: var(--rust);
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.error-msg__dismiss {
+  font-size: 0.75rem;
+  color: var(--rust);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+  flex-shrink: 0;
+}
+
+.error-msg__dismiss:hover { opacity: 1; }
